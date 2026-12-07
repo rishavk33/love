@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rima</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7F4; --ink:#2A1230; --soft:#6B4A63; --rose:#B8325A; --gold:#B98445; --card:#FFFFFF; --line:#EBCFD3;
+  --night:#2A1230; --petal:#F6D5DC;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E0D24;--ink:#FBEAEA;--soft:#D3B3C6;--rose:#F08AA8;--gold:#E3B77A;--card:#2D1736;--line:#4A2B55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E0D24;--ink:#FBEAEA;--soft:#D3B3C6;--rose:#F08AA8;--gold:#E3B77A;--card:#2D1736;--line:#4A2B55;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.05}
+p{margin:0 0 1.1em}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:4rem 1.5rem;overflow:hidden;color:#FFF7F4;
+  background:radial-gradient(ellipse at 50% 38%,#5A1F45 0%,#3A1640 45%,var(--night) 100%)}
+.hero h1{font-size:clamp(6rem,30vw,17rem);font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:.9;
+  background:linear-gradient(180deg,#FFF2E6 20%,#F0B8C6 60%,#D9A96B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 40px rgba(240,138,168,.35));animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero p{font:italic 400 clamp(1.25rem,3.4vw,1.75rem)/1.4 var(--serif);color:var(--petal);margin:1.4rem auto 0;max-width:30ch;animation:rise 2.4s .5s cubic-bezier(.2,.7,.2,1) both}
+.hero a{display:inline-block;margin-top:2.5rem;color:var(--petal);text-decoration:none;border-bottom:1px solid rgba(246,213,220,.5);padding-bottom:2px;animation:rise 2.4s 1s both}
+.hero a:hover,.hero a:focus-visible{border-color:#fff;color:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none}}
+.petal{position:absolute;top:-8%;width:14px;height:18px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#F6AFC2,#C23A66);opacity:.75;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(540deg)}}
+
+/* sections */
+section{padding:6rem 1.5rem}
+.wrap{max-width:40rem;margin:0 auto}
+h2{font-size:clamp(2.4rem,7vw,3.6rem);font-style:italic;color:var(--rose);margin-bottom:1.6rem}
+.letter p{font:400 1.35rem/1.75 var(--serif)}
+.letter p:first-of-type::first-letter{font-size:4.2rem;float:left;line-height:.8;padding:.35rem .6rem 0 0;color:var(--rose);font-style:italic}
+.sign{font:italic 500 2rem var(--serif);color:var(--gold);margin-top:1.8rem}
+
+/* reasons */
+.reasons{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--rose) 8%,transparent),transparent);text-align:center}
+.reasons h2{margin-inline:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px 6px 28px 6px;padding:3rem 1.75rem;min-height:15rem;display:grid;place-items:center;box-shadow:0 20px 50px -25px var(--rose)}
+.card q{display:block;quotes:none;font:italic 400 clamp(1.6rem,5vw,2.2rem)/1.35 var(--serif)}
+.card q.swap{animation:swap .7s ease both}
+@keyframes swap{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+.count{color:var(--soft);font-size:.95rem;margin-top:1.25rem}
+button{font:500 1rem var(--sans);color:#fff;background:var(--rose);border:0;border-radius:999px;padding:.9rem 2rem;margin-top:1.5rem;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button:active{transform:scale(.97)}
+
+/* promises + hearts */
+.promises{text-align:center}
+.promises h2{margin-inline:auto}
+.promises p{font:italic 400 clamp(1.4rem,4.6vw,1.9rem)/1.4 var(--serif);margin:0 auto;max-width:24ch}
+.promises p::after{content:"\2665";display:block;color:var(--rose);font-size:1rem;margin:1.2rem 0 1.4rem;opacity:.8}
+.promises p:last-of-type::after{display:none}
+.kiss{margin-top:2.2rem;min-height:2rem;color:var(--gold);font:italic 500 1.4rem var(--serif)}
+.heart{position:fixed;bottom:12%;color:var(--rose);pointer-events:none;z-index:20;animation:float 2.6s ease-out forwards}
+@keyframes float{to{transform:translate3d(var(--dx),-70vh,0) scale(1.5);opacity:0}}
+body{overflow-x:hidden}
+
+footer{text-align:center;padding:5rem 1.5rem 4rem;background:var(--night);color:var(--petal)}
+footer b{display:block;font:italic 400 clamp(2.2rem,8vw,4rem)/1.1 var(--serif);color:#FFF2E6;margin-bottom:.8rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal,.heart{display:none}}
+@media (max-width:600px){
+  section{padding:4rem 1.25rem}
+  .hero{padding:3rem 1.25rem}
+  .hero p{max-width:22ch}
+  .letter p{font-size:1.2rem;line-height:1.7}
+  .letter p:first-of-type::first-letter{font-size:3.4rem}
+  .card{padding:2rem 1.25rem;min-height:12rem}
+  button{width:100%;max-width:20rem;padding:1rem 1.5rem}
+  footer{padding:4rem 1.25rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div id="petals" aria-hidden="true"></div>
+  <div>
+    <h1>Rima</h1>
+    <p>My wife, my heart, my home, and the love of my life. From Rishav, with all of me.</p>
+    <a href="#letter">Read what I’ve been meaning to say</a>
+  </div>
+</header>
+
+<section class="letter" id="letter">
+  <div class="wrap">
+    <h2>A letter to you</h2>
+    <p>My dearest Rima, some people spend their whole lives searching for the place where their heart finally rests. Mine found its home the moment it found you.</p>
+    <p>When you smile, the world goes quiet and soft. You turn ordinary mornings into something I wait for, and tired evenings into the sweetest part of my day. Your love is gentle, but it holds me up more than you will ever know.</p>
+    <p>Thank you for your patience, your laughter, and for believing in me when I forget to. If I could live a thousand lifetimes, I would spend every one of them finding my way back to you.</p>
+    <div class="sign">Forever yours, Rishav</div>
+  </div>
+</section>
+
+<section class="reasons" id="reasons">
+  <div class="wrap">
+    <h2>Reasons I love you</h2>
+    <div class="card" aria-live="polite"><q id="reason">There are too many to count, but let me try.</q></div>
+    <div class="count" id="count">Tap to begin</div>
+    <button id="next" type="button">Show me a reason</button>
+  </div>
+</section>
+
+<section class="promises" id="promises">
+  <div class="wrap">
+    <h2>My promises to you</h2>
+    <p>To hold your hand through every season of our lives.</p>
+    <p>To choose you again, every single morning.</p>
+    <p>To love you softly, loudly, and always.</p>
+    <button id="kiss" type="button">Send you my love</button>
+    <div class="kiss" id="kissmsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>
+  <b>I love you, Rima.</b>
+  <div>Today, tomorrow, and for all the days after.</div>
+  <div style="margin-top:1.2rem;font:italic 500 1.6rem var(--serif);color:#D9A96B">With all my love, Rishav</div>
+</footer>
+
+<script>
+// Edit these reasons to make them your own.
+const REASONS=[
+  "Your smile is the first thing that makes any day better.",
+  "You care for people so quietly and so completely.",
+  "Your laugh is my favorite sound.",
+  "You make our house feel like a home.",
+  "You believe in me, even on the days I don’t.",
+  "You are beautiful in every way that matters.",
+  "You make the simplest moments feel special.",
+  "With you, I always feel like I belong.",
+  "You are my best friend, and my greatest blessing."
+];
+let i=-1;
+const q=document.getElementById('reason'),c=document.getElementById('count'),b=document.getElementById('next');
+b.addEventListener('click',()=>{
+  i=(i+1)%REASONS.length;
+  q.textContent=REASONS[i];
+  q.classList.remove('swap');void q.offsetWidth;q.classList.add('swap');
+  c.textContent=(i+1)+' of '+REASONS.length;
+  b.textContent='Another one';
+});
+const kb=document.getElementById('kiss'),km=document.getElementById('kissmsg');
+const NOTES=['Received, and returned a thousand times.','You have all of me, always.','I love you more than words can hold.'];
+let n=0;
+kb.addEventListener('click',()=>{
+  km.textContent=NOTES[n++%NOTES.length];
+  const r=kb.getBoundingClientRect();
+  for(let k=0;k<14;k++){
+    const h=document.createElement('span');h.className='heart';h.textContent='\u2665';
+    h.style.left=(r.left+r.width/2+(Math.random()*80-40))+'px';
+    h.style.fontSize=(16+Math.random()*26)+'px';
+    h.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    h.style.animationDelay=(Math.random()*.5)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3400);
+  }
+});
+const box=document.getElementById('petals');
+for(let k=0;k<16;k++){
+  const p=document.createElement('i');p.className='petal';
+  p.style.left=Math.random()*100+'%';
+  p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  p.style.animationDuration=(9+Math.random()*9)+'s';
+  p.style.animationDelay=(-Math.random()*16)+'s';
+  p.style.transform='scale('+(.6+Math.random()*.9)+')';
+  box.appendChild(p);
+}
+</script>
+</body>
+</html>
